@@ -1,0 +1,11 @@
+﻿@model List<Libros>
+
+<div>
+    @foreach(Libros libro in Model)
+    {
+        <div>
+            <img src="~/images/@libro.Portada" alt="@libro.Titulo" style="width:70px; height:70px;">
+            <p>@libro.Titulo</p>
+        </div>
+    }
+</div>

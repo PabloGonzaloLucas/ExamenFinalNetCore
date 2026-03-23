@@ -1,0 +1,18 @@
+﻿@model Libros
+
+<div>
+    <img src="~/images/@Model.Portada" alt="@Model.Titulo" style="width:70px; height:70px;">
+    <h1>@Model.Titulo</h1>
+    <h1>@Model.Autor</h1>
+    <h1>Editorial: @Model.Editorial</h1>
+    <p>Precio: @Model.Precio</p>
+    
+    <div>
+        <h3>Sinopsis</h3>
+        <p>@Model.Resumen</p>
+    </div>
+
+    <button>
+        Comprar
+    </button>
+</div>
