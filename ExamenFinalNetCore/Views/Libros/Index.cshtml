@@ -4,8 +4,10 @@
     @foreach(Libros libro in Model)
     {
         <div>
-            <img src="~/images/@libro.Portada" alt="@libro.Titulo" style="width:70px; height:70px;">
-            <p>@libro.Titulo</p>
+            <a asp-controller="Libros" asp-action="Details" asp-route-idLibro="@libro.IdLibro"> 
+                <img src="~/images/@libro.Portada" alt="@libro.Titulo" style="width:70px; height:70px;">
+                <p>@libro.Titulo</p
+            </a>
         </div>
     }
 </div>

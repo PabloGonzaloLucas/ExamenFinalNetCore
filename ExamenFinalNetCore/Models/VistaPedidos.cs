@@ -8,7 +8,7 @@ namespace ExamenFinalNetCore.Models
     {
         [Key]
         [Column("IDVISTAPEDIDOS")]
-        public int IdVista { get; set; }
+        public Int64 IdVista { get; set; }
 
         [Column("IdUsuario")]
         public int IdUsuario { get; set; }
@@ -29,6 +29,8 @@ namespace ExamenFinalNetCore.Models
 
         [Column("PRECIOFINAL")]
         public int PrecioFinal { get; set; }
+        [Column("IdLibro")]
+        public int IdLibro { get; set; }
 
     }
 }

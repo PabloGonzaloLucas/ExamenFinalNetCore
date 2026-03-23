@@ -31,5 +31,9 @@ namespace ExamenFinalNetCore.Controllers
             Libros libro = await this.repo.GetLibroAsync(idLibro);
             return View(libro);
         }
+
+
+
+
     }
 }

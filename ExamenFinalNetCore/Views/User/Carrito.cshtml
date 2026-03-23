@@ -1,0 +1,26 @@
+﻿@model List<Libros>
+
+<div>
+    @if(Model.Count > 0)
+    {
+        @foreach(Libros libro in Model)
+        {
+            <div>
+                <img src="~/images/@libro.Portada" style="width:70px; height:70px;" />
+                <h1>@libro.Titulo</h1>
+                <p>Precio @libro.Precio €</p>
+                <a asp-controller="User" asp-action="QuitarCarrito" asp-route-idLibro="@libro.IdLibro">
+                    Quitar del carrito
+                </a>
+            </div>
+        }
+
+        <a asp-action="Comprar" asp-controller="User">
+            Confirmar Compra
+        </a>
+    }
+    else
+    {
+        <h1>No hay libros en el carrito</h1>
+    }
+</div>

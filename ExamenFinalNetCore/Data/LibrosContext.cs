@@ -13,6 +13,7 @@ namespace ExamenFinalNetCore.Data
         public DbSet<Libros> Libros { get; set; }
         public DbSet<Pedido> Pedidos { get; set; }
         public DbSet<Usuarios> Usuarios { get; set; }
+        public DbSet<VistaPedidos> VwPedidos { get; set; }
         //public DbSet<> Generos { get; set; }
     }
 }

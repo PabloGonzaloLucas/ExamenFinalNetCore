@@ -1,0 +1,14 @@
+﻿@model List<VistaPedidos>
+
+<div>
+    @foreach(VistaPedidos pedido in Model)
+    {
+        <div>
+            <img src="~/images/@pedido.Portada" style="width:70px; height:70px;"/>
+            <h1>@pedido.Titulo</h1>
+            <p>@pedido.Precio €</p>
+            <p>@pedido.Fecha</p>
+            <p>Precio final @pedido.PrecioFinal €</p>
+        </div>
+    }
+</div>

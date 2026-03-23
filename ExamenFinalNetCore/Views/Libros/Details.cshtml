@@ -5,14 +5,15 @@
     <h1>@Model.Titulo</h1>
     <h1>@Model.Autor</h1>
     <h1>Editorial: @Model.Editorial</h1>
-    <p>Precio: @Model.Precio</p>
+    <p>Precio: @Model.Precio €</p>
     
     <div>
         <h3>Sinopsis</h3>
         <p>@Model.Resumen</p>
     </div>
 
-    <button>
+ 
+    <a asp-controller="User" asp-action="AddCarrito" asp-route-idLibro ="@Model.IdLibro"> 
         Comprar
-    </button>
+    </a>
 </div>

@@ -24,8 +24,8 @@ namespace ExamenFinalNetCore.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(string username, string password)
         {
-            int idUsuario = int.Parse(password);
-            Usuarios user = await this.repo.LogInUserAsync(username, idUsuario);
+            Usuarios user = await this.repo.LogInUserAsync(username, password);
+            int idUsuario = await this.repo.FindIdUserAsync(username);
             if (user != null)
             {
                 ClaimsIdentity identity = new ClaimsIdentity(
@@ -36,6 +36,8 @@ namespace ExamenFinalNetCore.Controllers
                 identity.AddClaim(claimName);
                 Claim claimId = new Claim(ClaimTypes.NameIdentifier, user.IdUsuario.ToString());
                 identity.AddClaim(claimId);
+                Claim claimImagen = new Claim("Imagen", user.Foto.ToString());
+                identity.AddClaim(claimImagen);
                 ClaimsPrincipal userPrincipal = new ClaimsPrincipal(identity);
                 await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, userPrincipal);
                 string controller = TempData["controller"].ToString();
